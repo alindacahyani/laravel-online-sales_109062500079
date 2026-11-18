@@ -10,7 +10,7 @@
     --shadow: 0 12px 35px #17382d08
 }
 
-- {
+* {
     box-sizing: border-box
 }
 
@@ -881,8 +881,13 @@ hr {
     }
 }
 
-/* Tambahan khusus untuk merapikan ikon pagination */
-.pagination svg {
+/* Memperbaiki ukuran ikon panah pagination agar kembali normal */
+.pagination svg,
+.pagination-container svg,
+nav svg {
     width: 20px !important;
     height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
+    display: inline-block !important;
 }
