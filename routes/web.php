@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ShippingServiceController;
+use App\Http\Controllers\Admin\StockController; // <-- Tambahkan tanda titik koma di sini
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,6 +21,11 @@ Route::get('/', fn () => view('placeholder', ['title' => 'Katalog (sementara)'])
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/', fn () => view('placeholder', ['title' => 'Dashboard Admin (sementara)']))->name('dashboard');
+
+    // ----------- Modul Admin (Produk, Stok, & Ekspedisi) -----------
+    Route::resource('products', ProductController::class);
+    Route::resource('stock', StockController::class);
+    Route::resource('shipping', ShippingServiceController::class); // <-- Sesuaikan dengan folder shipping
 });
 
 // ----------- Rute Antisipasi Redirect Middleware Guest -----------

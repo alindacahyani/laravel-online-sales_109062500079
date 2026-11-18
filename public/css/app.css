@@ -10,7 +10,7 @@
     --shadow: 0 12px 35px #17382d08
 }
 
-* {
+- {
     box-sizing: border-box
 }
 
@@ -879,4 +879,10 @@ hr {
     .section-heading h2 {
         font-size: 23px
     }
+}
+
+/* Tambahan khusus untuk merapikan ikon pagination */
+.pagination svg {
+    width: 20px !important;
+    height: 20px !important;
 }
