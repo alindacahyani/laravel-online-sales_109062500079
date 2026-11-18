@@ -79,6 +79,18 @@ class ProductController extends Controller
         return redirect()->route('admin.products.index')->with('success', 'Produk berhasil diperbarui.');
     }
 
+    public function show($id)
+{
+    // Cari produk berdasarkan ID yang aktif, jika tidak ada atau nonaktif, lempar error 404
+    $product = \App\Models\Product::where('id', $id)->where('is_active', true)->first();
+
+    if (!$product) {
+        abort(404);
+    }
+
+    return view('admin.products.show', compact('product'));
+}
+
     public function destroy(Product $product): RedirectResponse
     {
         // Cek apakah produk memiliki histori stok di stockMovements
