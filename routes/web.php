@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ShippingServiceController;
 use App\Http\Controllers\Admin\StockController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CartController;
 use Illuminate\Support\Facades\Route;
 
 // ----------- Autentikasi -----------
@@ -16,6 +17,19 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+// ----------- M5.3 - Rute Pelanggan & Keranjang -----------
+Route::middleware(['auth'])->group(function () {
+    // Halaman keranjang (bisa diakses auth, admin akan dicegat di controller dengan pesan khusus)
+    Route::get('/keranjang', [CartController::class, 'index'])->name('cart.index');
+});
+
+Route::middleware(['auth', 'role:customer'])->group(function () {
+    // Aksi ubah data keranjang khusus customer
+    Route::post('/keranjang/{product}', [CartController::class, 'store'])->name('cart.store');
+    Route::patch('/keranjang/{product}', [CartController::class, 'update'])->name('cart.update');
+    Route::delete('/keranjang/{product}', [CartController::class, 'destroy'])->name('cart.destroy');
+});
 
 // ----------- Rute Katalog Publik (M4.2) -----------
 Route::get('/', [ProductCatalogController::class, 'index'])->name('shop.index');

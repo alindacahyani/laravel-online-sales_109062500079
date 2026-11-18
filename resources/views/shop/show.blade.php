@@ -4,6 +4,17 @@
 
 @section('content')
 <div class="card">
+    <!-- Menampilkan Pesan Error Validasi dari Controller -->
+    @if($errors->any())
+        <div style="background: #f8d7da; color: #721c24; padding: 12px 16px; margin-bottom: 20px; border-radius: 8px; border: 1px solid #f5c6cb; font-size: 14px;">
+            <ul style="margin: 0; padding-left: 20px;">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <div class="checkout-layout">
         @if($product->image)
             <img class="thumb" style="height:340px" src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
@@ -23,7 +34,8 @@
                     <form method="POST" action="{{ route('cart.store', $product) }}">
                         @csrf
                         <label>Jumlah
-                            <input class="input" style="max-width:120px" type="number" name="quantity" min="1" max="{{ $product->stock }}" value="1">
+                            <!-- Atribut max dihapus agar error kustom dari Controller bisa diuji -->
+                            <input class="input" style="max-width:120px" type="number" name="quantity" min="1" value="1">
                         </label>
                         <button class="btn">Tambah ke Keranjang</button>
                     </form>
