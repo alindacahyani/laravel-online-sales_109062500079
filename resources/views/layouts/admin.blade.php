@@ -80,7 +80,7 @@
                         <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">Ringkasan</a>
                     </li>
                     <li>
-                        <a href="{{ route('admin.categories.index') }}" class="{{ request()->routeIs('admin.categories*') ? 'active' : '' }}">Kategori</a>
+                        <a href="#" class="{{ request()->routeIs('admin.categories*') ? 'active' : '' }}">Kategori</a>
                     </li>
                     <li>
                         <a href="{{ route('admin.products.index') }}" class="{{ request()->routeIs('admin.products*') ? 'active' : '' }}">Produk</a>
