@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Admin Ruang Belanja')</title>
-    
+
     <!-- Memanggil CSS langsung dari folder public -->
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <style>
@@ -80,16 +80,19 @@
                         <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">Ringkasan</a>
                     </li>
                     <li>
-                        <a href="#" class="">Kategori</a>
+                        <a href="{{ route('admin.categories.index') }}" class="{{ request()->routeIs('admin.categories*') ? 'active' : '' }}">Kategori</a>
                     </li>
                     <li>
                         <a href="{{ route('admin.products.index') }}" class="{{ request()->routeIs('admin.products*') ? 'active' : '' }}">Produk</a>
                     </li>
                     <li>
-                        <a href="#" class="">Stok & Barang Masuk</a>
+                        <a href="{{ route('admin.stock.index') }}" class="{{ request()->routeIs('admin.stock*') ? 'active' : '' }}">Stok & Barang Masuk</a>
                     </li>
                     <li>
-                        <a href="#" class="">Ekspedisi</a>
+                        <a href="{{ route('admin.shipping.index') }}" class="{{ request()->routeIs('admin.shipping*') ? 'active' : '' }}">Ekspedisi</a>
+                    </li>
+                    <li>
+                        <a href="{{ route('admin.orders.index') }}" class="{{ request()->routeIs('admin.orders*') ? 'active' : '' }}">Transaksi</a>
                     </li>
                     <li style="margin-top: 15px;">
                         <a href="{{ url('/') }}" target="_blank">↗ Lihat Toko</a>
@@ -111,6 +114,12 @@
                 @if(session('success'))
                     <div style="background: #d4edda; color: #155724; padding: 12px 16px; margin-bottom: 20px; border-radius: 8px;">
                         {{ session('success') }}
+                    </div>
+                @endif
+
+                @if(session('error'))
+                    <div style="background: #f8d7da; color: #842029; padding: 12px 16px; margin-bottom: 20px; border-radius: 8px;">
+                        {{ session('error') }}
                     </div>
                 @endif
 
