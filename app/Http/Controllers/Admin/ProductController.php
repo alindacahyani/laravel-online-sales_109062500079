@@ -67,7 +67,6 @@ class ProductController extends Controller
             'name' => 'required|string|max:255',
             'sku' => 'required|string|unique:products,sku,' . $product->id,
             'price' => 'required|numeric|min:0',
-            'stock' => 'required|integer|min:0',
             'description' => 'nullable|string',
         ]);
 
@@ -80,16 +79,16 @@ class ProductController extends Controller
     }
 
     public function show($id)
-{
-    // Cari produk berdasarkan ID yang aktif, jika tidak ada atau nonaktif, lempar error 404
-    $product = \App\Models\Product::where('id', $id)->where('is_active', true)->first();
+    {
+        // Cari produk berdasarkan ID yang aktif, jika tidak ada atau nonaktif, lempar error 404
+        $product = Product::where('id', $id)->where('is_active', true)->first();
 
-    if (!$product) {
-        abort(404);
+        if (! $product) {
+            abort(404);
+        }
+
+        return view('admin.products.show', compact('product'));
     }
-
-    return view('admin.products.show', compact('product'));
-}
 
     public function destroy(Product $product): RedirectResponse
     {

@@ -3,14 +3,6 @@
 @section('title', 'Keranjang')
 
 @section('content')
-
-    <!-- Menampilkan Pesan Sukses / Flash Message -->
-    @if(session('success'))
-        <div style="background: #d4edda; color: #155724; padding: 12px 16px; margin-bottom: 20px; border-radius: 8px; border: 1px solid #c3e6cb; font-size: 14px;">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <h1 style="font-size: 26px; font-weight: bold; color: #111; margin-bottom: 25px;">Keranjang Belanja</h1>
 
     @if($items->isEmpty())
