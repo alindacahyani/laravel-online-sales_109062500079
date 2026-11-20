@@ -19,9 +19,9 @@
 @endif
 
 <div class="card">
-    <form action="{{ route('admin.products.store') }}" method="POST">
+    <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
-        
+
         <label>Kategori
             <select name="category_id" required>
                 <option value="">Pilih Kategori</option>
@@ -51,6 +51,10 @@
 
         <label>Deskripsi
             <textarea name="description" rows="4" placeholder="Deskripsi produk...">{{ old('description') }}</textarea>
+        </label>
+
+        <label>Gambar Produk
+            <input type="file" name="image" accept="image/*">
         </label>
 
         <label>
