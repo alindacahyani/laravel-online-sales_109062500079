@@ -1,0 +1,49 @@
+$kind: http-request
+description: ""
+url: "{{base_url}}/checkout"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \  \"shipping_service_id\": 1,\r
+
+    \  \"recipient_name\": \"Alinda Cahyani\",\r
+
+    \  \"phone\": \"081234567890\",\r
+
+    \  \"address\": \"Jl. Contoh No. 12, Purwokerto\",\r
+
+    \  \"items\": [\r
+
+    \    {\r
+
+    \      \"product_id\": 1,\r
+
+    \      \"quantity\": 1\r
+
+    \    }\r
+
+    \  ]\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_token}}"
+scripts:
+  - type: afterResponse
+    code: "const json = pm.response.json();\r
+
+      const orderId = json.data?.id ?? json.id;\r
+
+      if (orderId) {\r
+
+      \    pm.collectionVariables.set('order_id', orderId);\r
+
+      }"
+    language: text/javascript
+order: 5000
