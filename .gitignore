@@ -20,3 +20,5 @@ yarn-error.log
 
 backup_railway.sql
 .postman/
+.vercel
+.env*
